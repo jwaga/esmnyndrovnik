@@ -4,7 +4,7 @@ buildscript {
         google()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:4.0.2'
+        classpath 'com.android.tools.build:gradle:8.13.0'
     }
 }
 
@@ -42,6 +42,7 @@ android {
     lintOptions {
         abortOnError false
     }
+    namespace 'pl.eastsidemandala.nyndrovnik'
 }
 
 tasks.withType(JavaCompile) {

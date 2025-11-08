@@ -1,154 +1,144 @@
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:layout_gravity="center_horizontal|top"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:layout_above="@+id/progress"
+        android:layout_alignParentLeft="false"
+        android:layout_alignParentTop="false"
+        android:layout_gravity="bottom"
+        android:layout_weight="2"
+        android:adjustViewBounds="true"
+        android:cropToPadding="false"
+        android:scaleType="centerCrop"
+        android:src="@drawable/dm"
+        android:visibility="visible" />
+
+    <pl.eastsidemandala.nyndrovnik.NyndroProgressView
+        android:id="@+id/progress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/info_layout"
+        android:layout_alignParentLeft="false"
+        android:layout_alignParentBottom="false"
+        android:layout_marginLeft="6dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_marginBottom="0dp" />
 
     <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_gravity="center_horizontal|top"
-        android:orientation="vertical">
+        android:id="@+id/info_layout"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
 
-        <ImageView
-            android:id="@+id/imageView"
-            android:layout_width="fill_parent"
-            android:layout_height="fill_parent"
-            android:layout_above="@+id/progress"
-            android:layout_alignParentLeft="false"
-            android:layout_alignParentTop="false"
-            android:layout_gravity="bottom"
-            android:layout_weight="2"
-            android:adjustViewBounds="true"
-            android:cropToPadding="false"
-            android:scaleType="centerCrop"
-            android:src="@drawable/dm"
-            android:visibility="visible" />
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_weight="1.2"
+        android:clickable="true"
+        android:focusableInTouchMode="true"
+        tools:context=".MainActivity">
 
-        <pl.eastsidemandala.nyndrovnik.NyndroProgressView
-            android:id="@+id/progress"
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/practice_name"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_above="@+id/info_layout"
+            android:layout_below="@+id/main_counter"
+            android:layout_alignLeft="@+id/main_counter"
+            android:enabled="true"
+            android:fontFamily="sans-serif-light"
+            android:text="prostrations"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <TextView
+            android:id="@+id/feedback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBottom="@+id/add_repetitions_button"
+            android:layout_marginBottom="12dp"
+            android:layout_toRightOf="@+id/add_repetitions_button"
+            android:text="+100"
+            android:textAppearance="?android:attr/textAppearanceLarge"
+            android:textColor="#cc0000"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/main_counter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="false"
+            android:layout_marginLeft="15dp"
+            android:focusable="true"
+            android:fontFamily="sans-serif-light"
+            android:text="100 000"
+            android:textSize="40sp" />
+
+        <Button
+            android:id="@+id/add_repetitions_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignBottom="@+id/main_counter"
+            android:layout_marginLeft="8dp"
+            android:layout_toRightOf="@+id/main_counter"
+            android:width="48dp"
+            android:height="1dp"
+            android:alpha="0.9"
+            android:background="@drawable/main_button"
+            android:focusableInTouchMode="false"
+            android:longClickable="false"
+            android:onClick="onClick"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/date_of_last_practice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/practice_name"
+            android:layout_alignLeft="@+id/practice_name"
+            android:fontFamily="sans-serif-light"
+            android:singleLine="true"
+            android:text="2012 XII 12"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <Button
+            android:id="@+id/pace_button"
+            style="@style/transparentButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_below="@+id/date_of_last_practice"
+            android:layout_alignLeft="@+id/date_of_last_practice"
             android:layout_alignParentLeft="false"
             android:layout_alignParentBottom="false"
-            android:layout_marginLeft="6dp"
-            android:layout_marginTop="6dp"
-            android:layout_marginRight="6dp"
-            android:layout_marginBottom="0dp" />
+            android:alpha="0.9"
+            android:drawableLeft="@drawable/session_length"
+            android:longClickable="true"
+            android:onClick="onPaceClick"
+            android:paddingRight="10dp"
+            android:text="+100"
+            android:textColorHint="#ffcc00"
+            android:textStyle="bold" />
 
-        <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-            xmlns:tools="http://schemas.android.com/tools"
-            android:id="@+id/info_layout"
-            android:layout_width="fill_parent"
+        <Button
+            android:id="@+id/date_button"
+            style="@style/transparentButton"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-
+            android:layout_alignTop="@+id/pace_button"
+            android:layout_alignBottom="@+id/pace_button"
             android:layout_alignParentRight="true"
-            android:layout_alignParentBottom="true"
-            android:layout_weight="1.2"
-            android:clickable="true"
-            android:focusableInTouchMode="true"
-            tools:context=".MainActivity">
-
-            <TextView
-                android:id="@+id/practice_name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/main_counter"
-                android:layout_alignLeft="@+id/main_counter"
-                android:enabled="true"
-                android:fontFamily="sans-serif-light"
-                android:text="prostrations"
-                android:textAppearance="?android:attr/textAppearanceMedium" />
-
-            <TextView
-                android:id="@+id/feedback"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignBottom="@+id/add_repetitions_button"
-                android:layout_marginBottom="12dp"
-                android:layout_toRightOf="@+id/add_repetitions_button"
-                android:text="+100"
-                android:textAppearance="?android:attr/textAppearanceLarge"
-                android:textColor="#cc0000"
-                android:visibility="invisible" />
-
-            <TextView
-                android:id="@+id/main_counter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentLeft="false"
-                android:layout_marginLeft="15dp"
-                android:focusable="true"
-                android:fontFamily="sans-serif-light"
-                android:text="100 000"
-                android:textSize="40sp" />
-
-            <Button
-                android:id="@+id/add_repetitions_button"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_alignBottom="@+id/main_counter"
-                android:layout_marginLeft="8dp"
-                android:layout_toRightOf="@+id/main_counter"
-                android:width="48dp"
-                android:height="1dp"
-                android:alpha="0.9"
-                android:background="@drawable/main_button"
-                android:focusableInTouchMode="false"
-                android:longClickable="false"
-                android:onClick="onClick"
-                android:textColor="@android:color/white"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/date_of_last_practice"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/practice_name"
-                android:layout_alignLeft="@+id/practice_name"
-                android:fontFamily="sans-serif-light"
-                android:singleLine="true"
-                android:text="2012 XII 12"
-                android:textAppearance="?android:attr/textAppearanceMedium" />
-
-            <Button
-                android:id="@+id/pace_button"
-                style="@style/transparentButton"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:layout_below="@+id/date_of_last_practice"
-                android:layout_alignLeft="@+id/date_of_last_practice"
-                android:layout_alignParentLeft="false"
-                android:layout_alignParentBottom="false"
-                android:alpha="0.9"
-                android:drawableLeft="@drawable/session_length"
-                android:longClickable="true"
-                android:onClick="onPaceClick"
-                android:paddingRight="10dp"
-                android:text="+100"
-                android:textColorHint="#ffcc00"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/date_button"
-                style="@style/transparentButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignTop="@+id/pace_button"
-                android:layout_alignBottom="@+id/pace_button"
-                android:layout_alignParentRight="true"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.9"
-                android:drawableLeft="@drawable/date"
-                android:onClick="onDateClick"
-                android:padding="10dp"
-                android:text="26 August 2013" />
-        </RelativeLayout>
+            android:layout_gravity="center_vertical"
+            android:alpha="0.9"
+            android:drawableLeft="@drawable/date"
+            android:onClick="onDateClick"
+            android:padding="10dp"
+            android:text="26 August 2013" />
     </RelativeLayout>
-</FrameLayout>
-
-
-
-
+</RelativeLayout>

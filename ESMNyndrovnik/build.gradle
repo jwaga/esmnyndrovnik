@@ -4,7 +4,7 @@ buildscript {
         google()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:4.0.2'
+        classpath 'com.android.tools.build:gradle:8.13.0'
     }
 }
 
@@ -17,16 +17,24 @@ repositories {
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.1.0'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+    implementation 'androidx.multidex:multidex:2.0.1'
 }
 
 android {
-    compileSdkVersion 34
+    compileSdkVersion 35
 
     defaultConfig {
         minSdkVersion 15
         //noinspection EditedTargetSdkVersion
-        targetSdkVersion 34
+        targetSdkVersion 35
+        multiDexEnabled true
         resConfigs "en", "es", "pl"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
     }
 
     buildTypes {
@@ -42,6 +50,7 @@ android {
     lintOptions {
         abortOnError false
     }
+    namespace 'pl.eastsidemandala.nyndrovnik'
 }
 
 tasks.withType(JavaCompile) {
